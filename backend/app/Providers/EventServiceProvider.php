@@ -5,7 +5,12 @@ namespace App\Providers;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
-use Illuminate\Support\Facades\Event;
+
+// Importer tes events et listeners personnalisés
+use App\Events\UserRegistered;
+use App\Listeners\SendWelcomeEmail;
+use App\Events\ProjectCreated;
+use App\Listeners\NotifyOnProjectCreation;
 
 class EventServiceProvider extends ServiceProvider
 {
@@ -15,8 +20,17 @@ class EventServiceProvider extends ServiceProvider
      * @var array<class-string, array<int, class-string>>
      */
     protected $listen = [
+        // Event Laravel par défaut
         Registered::class => [
             SendEmailVerificationNotification::class,
+        ],
+
+        // Tes events personnalisés
+        UserRegistered::class => [
+            SendWelcomeEmail::class,
+        ],
+        ProjectCreated::class => [
+            NotifyOnProjectCreation::class,
         ],
     ];
 
